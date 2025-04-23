@@ -1,6 +1,6 @@
 
 import React, { Fragment } from 'react';
-import { motion, AnimatePresence, HTMLMotionProps } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '../../../lib/utils';
 
 export interface ModalProps {
@@ -72,13 +72,16 @@ export const Modal = ({
     };
   }, [isOpen]);
 
-  // Clone children to pass the onClose function to ModalHeader
+  // Renderize os elementos filhos com as props adicionais
   const childrenWithProps = React.Children.map(children, child => {
-    if (React.isValidElement(child) && child.type === ModalHeader) {
-      return React.cloneElement(child as React.ReactElement<ModalHeaderProps>, { 
-        onClose, 
-        showCloseButton 
-      });
+    if (React.isValidElement(child)) {
+      // Verifica se o elemento filho é um ModalHeader
+      if (child.type === ModalHeader) {
+        return React.cloneElement(child, { 
+          onClose: onClose, 
+          showCloseButton: showCloseButton 
+        });
+      }
     }
     return child;
   });

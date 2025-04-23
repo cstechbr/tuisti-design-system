@@ -1,6 +1,5 @@
-
 import React from 'react';
-import { motion, HTMLMotionProps } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { cn } from '../../../lib/utils';
 
 export interface TabsProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -16,13 +15,13 @@ export interface TabListProps extends React.HTMLAttributes<HTMLDivElement> {
   orientation?: 'horizontal' | 'vertical';
 }
 
-export interface TabTriggerProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'onDrag'> {
+export interface TabTriggerProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'onDrag' | 'onDragEnd' | 'onDragStart'> {
   value: string;
   disabled?: boolean;
   icon?: React.ReactNode;
 }
 
-export interface TabContentProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onDrag'> {
+export interface TabContentProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onDrag' | 'onDragEnd' | 'onDragStart'> {
   value: string;
 }
 
@@ -146,7 +145,7 @@ export const TabTrigger = React.forwardRef<HTMLButtonElement, TabTriggerProps>(
       ),
     };
 
-    const motionProps: HTMLMotionProps<"button"> = {
+    const motionProps = {
       whileTap: { scale: 0.97 }
     };
 
@@ -186,7 +185,7 @@ export const TabContent = React.forwardRef<HTMLDivElement, TabContentProps>(
 
     if (!isSelected) return null;
 
-    const motionProps: HTMLMotionProps<"div"> = {
+    const motionProps = {
       initial: { opacity: 0, y: 10 },
       animate: { opacity: 1, y: 0 },
       exit: { opacity: 0, y: 10 },

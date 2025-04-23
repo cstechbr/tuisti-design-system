@@ -1,9 +1,9 @@
 
 import React from 'react';
-import { motion, HTMLMotionProps } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { cn } from '../../../lib/utils';
 
-export interface BadgeProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onDrag'> {
+export interface BadgeProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onDrag' | 'onDragEnd' | 'onDragStart'> {
   variant?: 'default' | 'secondary' | 'outline' | 'destructive';
   size?: 'default' | 'sm' | 'lg';
   removable?: boolean;
@@ -35,7 +35,7 @@ const Badge = React.forwardRef<HTMLDivElement, BadgeProps>(
       lg: 'h-8 px-4 py-1 text-sm',
     };
 
-    const motionProps: HTMLMotionProps<"div"> = {
+    const motionProps = {
       initial: { opacity: 0, scale: 0.9 },
       animate: { opacity: 1, scale: 1 },
       exit: { opacity: 0, scale: 0.9 },

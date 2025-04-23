@@ -1,9 +1,9 @@
 
 import React from 'react';
-import { motion, HTMLMotionProps } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { cn } from '../../../lib/utils';
 
-export interface NavbarProps extends Omit<React.HTMLAttributes<HTMLElement>, 'onDrag'> {
+export interface NavbarProps extends Omit<React.HTMLAttributes<HTMLElement>, 'onDrag' | 'onDragEnd' | 'onDragStart'> {
   variant?: 'default' | 'bordered' | 'floating';
   isFixed?: boolean;
   isCentered?: boolean;
@@ -24,7 +24,7 @@ export interface NavbarMenuToggleProps extends React.ButtonHTMLAttributes<HTMLBu
   isOpen: boolean;
 }
 
-export interface NavbarMenuProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onDrag'> {
+export interface NavbarMenuProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onDrag' | 'onDragEnd' | 'onDragStart'> {
   isOpen: boolean;
 }
 
@@ -53,7 +53,7 @@ export const Navbar = React.forwardRef<HTMLElement, NavbarProps>(
       full: 'max-w-full',
     };
 
-    const motionProps: HTMLMotionProps<"nav"> = {
+    const motionProps = {
       initial: { y: -10, opacity: 0 },
       animate: { y: 0, opacity: 1 },
       transition: { duration: 0.3 }
@@ -196,7 +196,7 @@ NavbarMenuToggle.displayName = 'NavbarMenuToggle';
 
 export const NavbarMenu = React.forwardRef<HTMLDivElement, NavbarMenuProps>(
   ({ className, isOpen, children, ...props }, ref) => {
-    const motionProps: HTMLMotionProps<"div"> = {
+    const motionProps = {
       initial: { opacity: 0, height: 0 },
       animate: isOpen ? { opacity: 1, height: 'auto' } : { opacity: 0, height: 0 },
       transition: { duration: 0.2 }

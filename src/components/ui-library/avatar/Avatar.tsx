@@ -1,9 +1,9 @@
 
 import React from 'react';
-import { motion, HTMLMotionProps } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { cn } from '../../../lib/utils';
 
-export interface AvatarProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onDrag'> {
+export interface AvatarProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onDrag' | 'onDragEnd' | 'onDragStart'> {
   src?: string;
   alt?: string;
   size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
@@ -70,7 +70,7 @@ const Avatar = React.forwardRef<HTMLDivElement, AvatarProps>(
       return alt ? getInitials(alt) : '?';
     };
 
-    const motionProps: HTMLMotionProps<"div"> = {
+    const motionProps = {
       initial: { scale: 0.8, opacity: 0 },
       animate: { scale: 1, opacity: 1 },
       transition: { duration: 0.2 }
