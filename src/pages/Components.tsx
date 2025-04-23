@@ -382,6 +382,9 @@ const ComponentsPage = () => {
             <NavbarItem>
               <a href="/docs">{t.docs}</a>
             </NavbarItem>
+            <NavbarItem>
+              <a href="https://github.com/cstechbr/tuisti-design-system" target="_blank" rel="noopener noreferrer">Github</a>
+            </NavbarItem>
           </ul>
         </NavbarContent>
         <NavbarContent justify="end">
