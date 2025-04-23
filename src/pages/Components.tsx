@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { Helmet } from 'react-helmet';
 import { 
@@ -74,7 +73,7 @@ const ComponentsPage = () => {
   const [activeLanguage, setActiveLanguage] = useState('pt');
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date());
   const { toast } = useToast();
-  const [checked, setChecked] = useState(false);
+  const [checked, setChecked] = useState<boolean>(false);
   const [switchOn, setSwitchOn] = useState(false);
   const [isCollapsibleOpen, setIsCollapsibleOpen] = useState(false);
 
@@ -902,7 +901,11 @@ const ComponentsPage = () => {
                 </CardHeader>
                 <CardContent>
                   <div className="flex items-center space-x-2">
-                    <Checkbox id="terms" checked={checked} onCheckedChange={setChecked} />
+                    <Checkbox 
+                      id="terms" 
+                      checked={checked} 
+                      onCheckedChange={(value) => setChecked(value === true)}
+                    />
                     <label
                       htmlFor="terms"
                       className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
