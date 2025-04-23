@@ -3,7 +3,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { cn } from '../../../lib/utils';
 
-export interface LabelProps extends Omit<React.LabelHTMLAttributes<HTMLLabelElement>, 'onDrag' | 'onDragEnd' | 'onDragStart'> {
+export interface LabelProps extends Omit<React.LabelHTMLAttributes<HTMLLabelElement>, 'onAnimationStart' | 'onDrag' | 'onDragEnd' | 'onDragStart'> {
   isRequired?: boolean;
   isDisabled?: boolean;
 }

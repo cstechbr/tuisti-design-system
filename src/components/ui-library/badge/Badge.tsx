@@ -3,7 +3,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { cn } from '../../../lib/utils';
 
-export interface BadgeProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onDrag' | 'onDragEnd' | 'onDragStart'> {
+export interface BadgeProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onAnimationStart' | 'onDrag' | 'onDragEnd' | 'onDragStart'> {
   variant?: 'default' | 'secondary' | 'outline' | 'destructive';
   size?: 'default' | 'sm' | 'lg';
   removable?: boolean;

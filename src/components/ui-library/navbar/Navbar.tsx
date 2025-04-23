@@ -3,7 +3,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { cn } from '../../../lib/utils';
 
-export interface NavbarProps extends Omit<React.HTMLAttributes<HTMLElement>, 'onDrag' | 'onDragEnd' | 'onDragStart'> {
+export interface NavbarProps extends Omit<React.HTMLAttributes<HTMLElement>, 'onAnimationStart' | 'onDrag' | 'onDragEnd' | 'onDragStart'> {
   variant?: 'default' | 'bordered' | 'floating';
   isFixed?: boolean;
   isCentered?: boolean;
@@ -24,7 +24,7 @@ export interface NavbarMenuToggleProps extends React.ButtonHTMLAttributes<HTMLBu
   isOpen: boolean;
 }
 
-export interface NavbarMenuProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onDrag' | 'onDragEnd' | 'onDragStart'> {
+export interface NavbarMenuProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onAnimationStart' | 'onDrag' | 'onDragEnd' | 'onDragStart'> {
   isOpen: boolean;
 }
 

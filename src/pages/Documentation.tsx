@@ -66,7 +66,7 @@ const DocumentationPage = () => {
       prop: 'Prop',
       type: 'Tipo',
       default: 'Padrão',
-      description: 'Descrição',
+      description_prop: 'Descrição', // Renomeado para evitar conflito com 'description'
       variant_desc: 'Variante visual do componente',
       size_desc: 'Tamanho do componente',
       loading_desc: 'Se o botão está em estado de carregamento',
@@ -101,7 +101,7 @@ const DocumentationPage = () => {
       prop: 'Prop',
       type: 'Type',
       default: 'Default',
-      description: 'Description',
+      description_prop: 'Description', // Renomeado para evitar conflito com 'description'
       variant_desc: 'Visual variant of the component',
       size_desc: 'Size of the component',
       loading_desc: 'Whether the button is in loading state',
@@ -136,7 +136,7 @@ const DocumentationPage = () => {
       prop: 'Prop',
       type: 'Tipo',
       default: 'Predeterminado',
-      description: 'Descripción',
+      description_prop: 'Descripción', // Renomeado para evitar conflito com 'description'
       variant_desc: 'Variante visual del componente',
       size_desc: 'Tamaño del componente',
       loading_desc: 'Si el botón está en estado de carga',

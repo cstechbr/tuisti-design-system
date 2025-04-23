@@ -72,14 +72,14 @@ export const Modal = ({
     };
   }, [isOpen]);
 
-  // Renderize os elementos filhos com as props adicionais
+  // Clone children with additional props
   const childrenWithProps = React.Children.map(children, child => {
     if (React.isValidElement(child)) {
-      // Verifica se o elemento filho é um ModalHeader
+      // Check if the child is a ModalHeader
       if (child.type === ModalHeader) {
-        return React.cloneElement(child, { 
-          onClose: onClose, 
-          showCloseButton: showCloseButton 
+        return React.cloneElement(child as React.ReactElement<ModalHeaderProps>, { 
+          onClose, 
+          showCloseButton
         });
       }
     }
