@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import { 
   Button, 
@@ -534,7 +535,7 @@ module.exports = {
                               </tr>
                               <tr className="border-b">
                                 <td className="py-2 px-4 font-mono text-sm">onRemove</td>
-                                <td className="py-2 px-4 font-mono text-sm">() => void</td>
+                                <td className="py-2 px-4 font-mono text-sm">() =&gt; void</td>
                                 <td className="py-2 px-4 font-mono text-sm">-</td>
                                 <td className="py-2 px-4">Function called when the remove button is clicked</td>
                               </tr>

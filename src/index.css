@@ -16,8 +16,8 @@
     --popover: 0 0% 100%;
     --popover-foreground: 240 10% 3.9%;
 
-    --primary: 255 78% 75%;
-    --primary-foreground: 255 10% 99%;
+    --primary: 220 90% 40%;
+    --primary-foreground: 220 10% 99%;
 
     --secondary: 240 5% 96%;
     --secondary-foreground: 240 5% 10%;
@@ -25,15 +25,15 @@
     --muted: 240 5% 96%;
     --muted-foreground: 240 4% 46%;
 
-    --accent: 240 5% 96%;
-    --accent-foreground: 240 6% 10%;
+    --accent: 255 78% 60%;
+    --accent-foreground: 255 6% 10%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
 
     --border: 240 6% 90%;
     --input: 240 6% 90%;
-    --ring: 255 78% 75%;
+    --ring: 220 90% 40%;
 
     --radius: 0.5rem;
   }
@@ -48,7 +48,7 @@
     --popover: 240 10% 12%;
     --popover-foreground: 0 0% 98%;
 
-    --primary: 255 78% 75%;
+    --primary: 220 90% 50%;
     --primary-foreground: 240 5% 10%;
 
     --secondary: 240 4% 16%;
@@ -57,7 +57,7 @@
     --muted: 240 4% 16%;
     --muted-foreground: 240 5% 65%;
 
-    --accent: 240 4% 16%;
+    --accent: 255 78% 60%;
     --accent-foreground: 0 0% 98%;
 
     --destructive: 0 63% 31%;
@@ -65,7 +65,7 @@
 
     --border: 240 4% 16%;
     --input: 240 4% 16%;
-    --ring: 255 78% 75%;
+    --ring: 220 90% 50%;
   }
 }
 
@@ -88,7 +88,7 @@
   }
   
   .tuisti-gradient-text {
-    @apply bg-gradient-to-r from-tuisti-purple to-tuisti-blue bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-primary via-accent to-tuisti-blue bg-clip-text text-transparent;
   }
 }
 
