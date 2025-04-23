@@ -1,6 +1,6 @@
 
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import { Helmet } from 'react-helmet';
 import { 
   Button, 
   Card, 
@@ -8,6 +8,7 @@ import {
   CardTitle, 
   CardDescription, 
   CardContent,
+  CardFooter,
   Badge,
   Input,
   Label,
@@ -24,12 +25,58 @@ import {
   TabList,
   TabTrigger,
   TabContent,
+  Form,
+  FormGroup,
+  FormLabel,
+  FormHelperText,
+  FormErrorMessage
 } from '../components/ui-library';
+
+// Import shadcn components that we'll showcase
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger
+} from '../components/ui/accordion';
+import { Alert, AlertTitle, AlertDescription } from '../components/ui/alert';
+import { Calendar } from '../components/ui/calendar';
+import { Checkbox } from '../components/ui/checkbox';
+import { 
+  Collapsible,
+  CollapsibleTrigger,
+  CollapsibleContent
+} from '../components/ui/collapsible';
+import {
+  Pagination,
+  PaginationContent,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious
+} from '../components/ui/pagination';
+import { Switch } from '../components/ui/switch';
+import { Textarea } from '../components/ui/textarea';
+import { useToast } from '../hooks/use-toast';
+import {
+  Table,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableHead,
+  TableCell
+} from '../components/ui/table';
+import { format } from 'date-fns';
 
 const ComponentsPage = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [darkMode, setDarkMode] = useState(false);
   const [activeLanguage, setActiveLanguage] = useState('pt');
+  const [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date());
+  const { toast } = useToast();
+  const [checked, setChecked] = useState(false);
+  const [switchOn, setSwitchOn] = useState(false);
+  const [isCollapsibleOpen, setIsCollapsibleOpen] = useState(false);
 
   React.useEffect(() => {
     // Check for user preference
@@ -46,6 +93,14 @@ const ComponentsPage = () => {
     document.documentElement.classList.toggle('dark');
   };
 
+  const showToast = () => {
+    toast({
+      title: "Success!",
+      description: "This is a toast notification.",
+      variant: "default",
+    });
+  };
+
   const translations = {
     pt: {
       title: 'Componentes',
@@ -55,6 +110,17 @@ const ComponentsPage = () => {
       card: 'Cards',
       badge: 'Badges',
       avatar: 'Avatares',
+      form: 'Formulários',
+      alert: 'Alertas',
+      accordion: 'Acordeões',
+      calendar: 'Calendário',
+      checkbox: 'Checkbox',
+      collapsible: 'Expansível',
+      pagination: 'Paginação',
+      switch: 'Switch',
+      textarea: 'Área de Texto',
+      toast: 'Notificações',
+      table: 'Tabelas',
       home: 'Início',
       docs: 'Documentação',
       variants: 'Variantes',
@@ -99,7 +165,23 @@ const ComponentsPage = () => {
       badge_removed: 'Badge removido',
       avatar_sizes: 'Tamanhos e Formas de Avatar',
       avatar_sizes_desc: 'Diferentes tamanhos e formas para diferentes contextos',
-      get_started: 'Começar'
+      get_started: 'Começar',
+      show_toast: 'Mostrar Toast',
+      toggle_switch: 'Alternar Switch',
+      toggle_collapsible: 'Expandir/Recolher',
+      collapsible_content: 'Este é o conteúdo expansível que pode ser mostrado ou escondido.',
+      select_date: 'Selecione uma data',
+      selected_date: 'Data selecionada:',
+      table_title: 'Tabela de Exemplo',
+      table_description: 'Uma tabela básica para exibir dados',
+      accept_terms: 'Aceito os termos e condições',
+      form_title: 'Formulário de Exemplo',
+      name: 'Nome',
+      email: 'Email',
+      message: 'Mensagem',
+      submit: 'Enviar',
+      alert_title: 'Importante!',
+      alert_desc: 'Este é um exemplo de alerta para informações importantes'
     },
     en: {
       title: 'Components',
@@ -109,6 +191,17 @@ const ComponentsPage = () => {
       card: 'Cards',
       badge: 'Badges',
       avatar: 'Avatars',
+      form: 'Forms',
+      alert: 'Alerts',
+      accordion: 'Accordions',
+      calendar: 'Calendar',
+      checkbox: 'Checkbox',
+      collapsible: 'Collapsible',
+      pagination: 'Pagination',
+      switch: 'Switch',
+      textarea: 'Textarea',
+      toast: 'Toasts',
+      table: 'Tables',
       home: 'Home',
       docs: 'Documentation',
       variants: 'Variants',
@@ -153,7 +246,23 @@ const ComponentsPage = () => {
       badge_removed: 'Badge removed',
       avatar_sizes: 'Avatar Sizes and Shapes',
       avatar_sizes_desc: 'Different sizes and shapes for different contexts',
-      get_started: 'Get Started'
+      get_started: 'Get Started',
+      show_toast: 'Show Toast',
+      toggle_switch: 'Toggle Switch',
+      toggle_collapsible: 'Toggle Collapsible',
+      collapsible_content: 'This is the collapsible content that can be shown or hidden.',
+      select_date: 'Select a date',
+      selected_date: 'Selected date:',
+      table_title: 'Example Table',
+      table_description: 'A basic table for displaying data',
+      accept_terms: 'I accept the terms and conditions',
+      form_title: 'Example Form',
+      name: 'Name',
+      email: 'Email',
+      message: 'Message',
+      submit: 'Submit',
+      alert_title: 'Important!',
+      alert_desc: 'This is an example alert for important information'
     },
     es: {
       title: 'Componentes',
@@ -163,6 +272,17 @@ const ComponentsPage = () => {
       card: 'Tarjetas',
       badge: 'Insignias',
       avatar: 'Avatares',
+      form: 'Formularios',
+      alert: 'Alertas',
+      accordion: 'Acordeones',
+      calendar: 'Calendario',
+      checkbox: 'Casilla',
+      collapsible: 'Plegable',
+      pagination: 'Paginación',
+      switch: 'Interruptor',
+      textarea: 'Área de Texto',
+      toast: 'Notificaciones',
+      table: 'Tablas',
       home: 'Inicio',
       docs: 'Documentación',
       variants: 'Variantes',
@@ -207,7 +327,23 @@ const ComponentsPage = () => {
       badge_removed: 'Insignia eliminada',
       avatar_sizes: 'Tamaños y Formas de Avatar',
       avatar_sizes_desc: 'Diferentes tamaños y formas para diferentes contextos',
-      get_started: 'Comenzar'
+      get_started: 'Comenzar',
+      show_toast: 'Mostrar Toast',
+      toggle_switch: 'Cambiar Interruptor',
+      toggle_collapsible: 'Alternar Plegable',
+      collapsible_content: 'Este es el contenido plegable que se puede mostrar u ocultar.',
+      select_date: 'Selecciona una fecha',
+      selected_date: 'Fecha seleccionada:',
+      table_title: 'Tabla de Ejemplo',
+      table_description: 'Una tabla básica para mostrar datos',
+      accept_terms: 'Acepto los términos y condiciones',
+      form_title: 'Formulario de Ejemplo',
+      name: 'Nombre',
+      email: 'Correo',
+      message: 'Mensaje',
+      submit: 'Enviar',
+      alert_title: '¡Importante!',
+      alert_desc: 'Este es un ejemplo de alerta para información importante'
     }
   };
 
@@ -215,6 +351,22 @@ const ComponentsPage = () => {
 
   return (
     <div className="min-h-screen bg-background text-foreground pb-20">
+      <Helmet>
+        <title>Tuisti UI Components - Modern UI Library for React</title>
+        <meta name="description" content="Explore the complete Tuisti UI component library - a modern, accessible and customizable UI library for React applications." />
+        <meta name="keywords" content="UI components, React, Tailwind CSS, accessible design, modern UI, web development, frontend library" />
+        <link rel="canonical" href="https://tuistiui.com/components" />
+        <meta property="og:title" content="Tuisti UI Components" />
+        <meta property="og:description" content="Explore our comprehensive UI component library for React applications." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://tuistiui.com/components" />
+        <meta property="og:image" content="https://tuistiui.com/og-image.jpg" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Tuisti UI Components" />
+        <meta name="twitter:description" content="Explore our comprehensive UI component library for React applications." />
+        <meta name="twitter:image" content="https://tuistiui.com/twitter-image.jpg" />
+      </Helmet>
+
       {/* Navbar */}
       <Navbar variant="bordered" isFixed>
         <NavbarBrand>
@@ -226,7 +378,7 @@ const ComponentsPage = () => {
               <a href="/">{t.home}</a>
             </NavbarItem>
             <NavbarItem isActive>
-              <a href="/components">{t.title}</a>
+              <a href="/components" aria-current="page">{t.title}</a>
             </NavbarItem>
             <NavbarItem>
               <a href="/docs">{t.docs}</a>
@@ -239,18 +391,21 @@ const ComponentsPage = () => {
               <button
                 className={`px-2 py-1 text-xs rounded-full ${activeLanguage === 'pt' ? 'bg-primary text-primary-foreground' : ''}`}
                 onClick={() => setActiveLanguage('pt')}
+                aria-label="Portuguese"
               >
                 PT
               </button>
               <button
                 className={`px-2 py-1 text-xs rounded-full ${activeLanguage === 'en' ? 'bg-primary text-primary-foreground' : ''}`}
                 onClick={() => setActiveLanguage('en')}
+                aria-label="English"
               >
                 EN
               </button>
               <button
                 className={`px-2 py-1 text-xs rounded-full ${activeLanguage === 'es' ? 'bg-primary text-primary-foreground' : ''}`}
                 onClick={() => setActiveLanguage('es')}
+                aria-label="Spanish"
               >
                 ES
               </button>
@@ -281,6 +436,7 @@ const ComponentsPage = () => {
           <NavbarMenuToggle 
             isOpen={isMenuOpen} 
             onClick={() => setIsMenuOpen(!isMenuOpen)} 
+            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
           />
         </NavbarContent>
         <NavbarMenu isOpen={isMenuOpen}>
@@ -288,7 +444,7 @@ const ComponentsPage = () => {
             <a href="/">{t.home}</a>
           </NavbarItem>
           <NavbarItem isActive>
-            <a href="/components">{t.title}</a>
+            <a href="/components" aria-current="page">{t.title}</a>
           </NavbarItem>
           <NavbarItem>
             <a href="/docs">{t.docs}</a>
@@ -309,12 +465,23 @@ const ComponentsPage = () => {
       <section className="py-12 px-4 md:px-6">
         <div className="tuisti-container">
           <Tabs defaultValue="buttons" variant="underline">
-            <TabList>
+            <TabList className="flex flex-wrap">
               <TabTrigger value="buttons">{t.button}</TabTrigger>
               <TabTrigger value="inputs">{t.input}</TabTrigger>
               <TabTrigger value="cards">{t.card}</TabTrigger>
               <TabTrigger value="badges">{t.badge}</TabTrigger>
               <TabTrigger value="avatars">{t.avatar}</TabTrigger>
+              <TabTrigger value="forms">{t.form}</TabTrigger>
+              <TabTrigger value="alerts">{t.alert}</TabTrigger>
+              <TabTrigger value="accordions">{t.accordion}</TabTrigger>
+              <TabTrigger value="calendars">{t.calendar}</TabTrigger>
+              <TabTrigger value="checkboxes">{t.checkbox}</TabTrigger>
+              <TabTrigger value="collapsibles">{t.collapsible}</TabTrigger>
+              <TabTrigger value="paginations">{t.pagination}</TabTrigger>
+              <TabTrigger value="switches">{t.switch}</TabTrigger>
+              <TabTrigger value="textareas">{t.textarea}</TabTrigger>
+              <TabTrigger value="toasts">{t.toast}</TabTrigger>
+              <TabTrigger value="tables">{t.table}</TabTrigger>
             </TabList>
 
             {/* Buttons Tab */}
@@ -400,10 +567,10 @@ const ComponentsPage = () => {
                   <CardContent className="space-y-4">
                     <div className="space-y-4">
                       <Label htmlFor="default-input">{t.default_input}</Label>
-                      <Input id="default-input" placeholder={t.type_something} />
+                      <Input id="default-input" placeholder={t.type_something} aria-label={t.default_input} />
                       
                       <Label htmlFor="disabled-input">{t.disabled_input}</Label>
-                      <Input id="disabled-input" disabled placeholder={t.disabled_input} />
+                      <Input id="disabled-input" disabled placeholder={t.disabled_input} aria-disabled="true" />
                     </div>
                   </CardContent>
                 </Card>
@@ -422,6 +589,7 @@ const ComponentsPage = () => {
                           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
                         } 
                         placeholder={t.search} 
+                        aria-label={t.search}
                       />
                       
                       <Label htmlFor="error-input">{t.input_with_error}</Label>
@@ -430,7 +598,10 @@ const ComponentsPage = () => {
                         isInvalid 
                         error={t.error_required} 
                         placeholder={t.enter_value} 
+                        aria-invalid="true"
+                        aria-errormessage="error-message"
                       />
+                      <div id="error-message" className="sr-only">{t.error_required}</div>
                     </div>
                   </CardContent>
                 </Card>
@@ -449,9 +620,9 @@ const ComponentsPage = () => {
                   <CardContent>
                     <p>{t.card_desc}</p>
                   </CardContent>
-                  <div className="flex justify-end p-6 pt-4">
+                  <CardFooter className="flex justify-end">
                     <Button variant="outline" size="sm">{t.learn_more}</Button>
-                  </div>
+                  </CardFooter>
                 </Card>
 
                 <Card variant="border" hoverable>
@@ -462,9 +633,9 @@ const ComponentsPage = () => {
                   <CardContent>
                     <p>{t.hoverable_info}</p>
                   </CardContent>
-                  <div className="flex justify-end p-6 pt-4">
+                  <CardFooter className="flex justify-end">
                     <Button variant="outline" size="sm">{t.learn_more}</Button>
-                  </div>
+                  </CardFooter>
                 </Card>
 
                 <Card variant="glass">
@@ -475,9 +646,9 @@ const ComponentsPage = () => {
                   <CardContent>
                     <p>{t.glass_info}</p>
                   </CardContent>
-                  <div className="flex justify-end p-6 pt-4">
+                  <CardFooter className="flex justify-end">
                     <Button variant="outline" size="sm">{t.learn_more}</Button>
-                  </div>
+                  </CardFooter>
                 </Card>
               </div>
             </TabContent>
@@ -574,6 +745,342 @@ const ComponentsPage = () => {
                       status="offline" 
                     />
                   </div>
+                </CardContent>
+              </Card>
+            </TabContent>
+
+            {/* Forms Tab */}
+            <TabContent value="forms">
+              <h2 className="text-2xl font-bold mb-6">{t.form}</h2>
+              <Card>
+                <CardHeader>
+                  <CardTitle>{t.form_title}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <Form className="space-y-4">
+                    <FormGroup>
+                      <FormLabel htmlFor="name" isRequired>{t.name}</FormLabel>
+                      <Input id="name" placeholder={t.name} />
+                    </FormGroup>
+                    <FormGroup>
+                      <FormLabel htmlFor="email" isRequired>{t.email}</FormLabel>
+                      <Input id="email" type="email" placeholder="example@email.com" />
+                      <FormHelperText>We'll never share your email with anyone else.</FormHelperText>
+                    </FormGroup>
+                    <FormGroup>
+                      <FormLabel htmlFor="message">{t.message}</FormLabel>
+                      <Textarea id="message" placeholder={t.message} />
+                    </FormGroup>
+                    <Button type="submit">{t.submit}</Button>
+                  </Form>
+                </CardContent>
+              </Card>
+            </TabContent>
+
+            {/* Alerts Tab */}
+            <TabContent value="alerts">
+              <h2 className="text-2xl font-bold mb-6">{t.alert}</h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Default Alert</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <Alert>
+                      <svg 
+                        xmlns="http://www.w3.org/2000/svg" 
+                        width="16" 
+                        height="16" 
+                        viewBox="0 0 24 24" 
+                        fill="none" 
+                        stroke="currentColor" 
+                        strokeWidth="2" 
+                        strokeLinecap="round" 
+                        strokeLinejoin="round"
+                        className="h-4 w-4"
+                      >
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                      </svg>
+                      <AlertTitle>{t.alert_title}</AlertTitle>
+                      <AlertDescription>{t.alert_desc}</AlertDescription>
+                    </Alert>
+                  </CardContent>
+                </Card>
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Destructive Alert</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <Alert variant="destructive">
+                      <svg 
+                        xmlns="http://www.w3.org/2000/svg" 
+                        width="16" 
+                        height="16" 
+                        viewBox="0 0 24 24" 
+                        fill="none" 
+                        stroke="currentColor" 
+                        strokeWidth="2" 
+                        strokeLinecap="round" 
+                        strokeLinejoin="round"
+                        className="h-4 w-4"
+                      >
+                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                        <line x1="12" y1="9" x2="12" y2="13"></line>
+                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                      </svg>
+                      <AlertTitle>{t.alert_title}</AlertTitle>
+                      <AlertDescription>{t.alert_desc}</AlertDescription>
+                    </Alert>
+                  </CardContent>
+                </Card>
+              </div>
+            </TabContent>
+
+            {/* Accordions Tab */}
+            <TabContent value="accordions">
+              <h2 className="text-2xl font-bold mb-6">{t.accordion}</h2>
+              <Card>
+                <CardHeader>
+                  <CardTitle>Accordion Example</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <Accordion type="single" collapsible className="w-full">
+                    <AccordionItem value="item-1">
+                      <AccordionTrigger>Is it accessible?</AccordionTrigger>
+                      <AccordionContent>
+                        Yes. It adheres to the WAI-ARIA design pattern.
+                      </AccordionContent>
+                    </AccordionItem>
+                    <AccordionItem value="item-2">
+                      <AccordionTrigger>Is it styled?</AccordionTrigger>
+                      <AccordionContent>
+                        Yes. It comes with default styles that match the other components' aesthetic.
+                      </AccordionContent>
+                    </AccordionItem>
+                    <AccordionItem value="item-3">
+                      <AccordionTrigger>Is it animated?</AccordionTrigger>
+                      <AccordionContent>
+                        Yes. It's animated by default, but you can disable it if you prefer.
+                      </AccordionContent>
+                    </AccordionItem>
+                  </Accordion>
+                </CardContent>
+              </Card>
+            </TabContent>
+
+            {/* Calendars Tab */}
+            <TabContent value="calendars">
+              <h2 className="text-2xl font-bold mb-6">{t.calendar}</h2>
+              <Card>
+                <CardHeader>
+                  <CardTitle>{t.select_date}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="flex flex-col md:flex-row gap-4">
+                    <Calendar
+                      mode="single"
+                      selected={selectedDate}
+                      onSelect={setSelectedDate}
+                      className="rounded-md border"
+                    />
+                    <div className="flex flex-col justify-center">
+                      <p>{t.selected_date} {selectedDate ? format(selectedDate, 'PPP') : 'None'}</p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabContent>
+
+            {/* Checkboxes Tab */}
+            <TabContent value="checkboxes">
+              <h2 className="text-2xl font-bold mb-6">{t.checkbox}</h2>
+              <Card>
+                <CardHeader>
+                  <CardTitle>Checkbox Example</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="flex items-center space-x-2">
+                    <Checkbox id="terms" checked={checked} onCheckedChange={setChecked} />
+                    <label
+                      htmlFor="terms"
+                      className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+                    >
+                      {t.accept_terms}
+                    </label>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabContent>
+
+            {/* Collapsibles Tab */}
+            <TabContent value="collapsibles">
+              <h2 className="text-2xl font-bold mb-6">{t.collapsible}</h2>
+              <Card>
+                <CardHeader>
+                  <CardTitle>Collapsible Example</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <Collapsible
+                    open={isCollapsibleOpen}
+                    onOpenChange={setIsCollapsibleOpen}
+                    className="w-full space-y-2"
+                  >
+                    <div className="flex items-center justify-between space-x-4 px-4">
+                      <h4 className="text-sm font-semibold">
+                        Collapsible Content
+                      </h4>
+                      <CollapsibleTrigger asChild>
+                        <Button variant="ghost" size="sm" className="w-9 p-0">
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            className={`h-4 w-4 transition-transform ${isCollapsibleOpen ? "rotate-180" : ""}`}
+                          >
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                          </svg>
+                          <span className="sr-only">{t.toggle_collapsible}</span>
+                        </Button>
+                      </CollapsibleTrigger>
+                    </div>
+                    <CollapsibleContent className="space-y-2">
+                      <div className="rounded-md border px-4 py-3 font-mono text-sm">
+                        {t.collapsible_content}
+                      </div>
+                    </CollapsibleContent>
+                  </Collapsible>
+                </CardContent>
+              </Card>
+            </TabContent>
+
+            {/* Pagination Tab */}
+            <TabContent value="paginations">
+              <h2 className="text-2xl font-bold mb-6">{t.pagination}</h2>
+              <Card>
+                <CardHeader>
+                  <CardTitle>Pagination Example</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <Pagination>
+                    <PaginationContent>
+                      <PaginationItem>
+                        <PaginationPrevious href="#" />
+                      </PaginationItem>
+                      <PaginationItem>
+                        <PaginationLink href="#" isActive>1</PaginationLink>
+                      </PaginationItem>
+                      <PaginationItem>
+                        <PaginationLink href="#">2</PaginationLink>
+                      </PaginationItem>
+                      <PaginationItem>
+                        <PaginationLink href="#">3</PaginationLink>
+                      </PaginationItem>
+                      <PaginationItem>
+                        <PaginationNext href="#" />
+                      </PaginationItem>
+                    </PaginationContent>
+                  </Pagination>
+                </CardContent>
+              </Card>
+            </TabContent>
+
+            {/* Switches Tab */}
+            <TabContent value="switches">
+              <h2 className="text-2xl font-bold mb-6">{t.switch}</h2>
+              <Card>
+                <CardHeader>
+                  <CardTitle>Switch Example</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="flex items-center space-x-2">
+                    <Switch id="airplane-mode" checked={switchOn} onCheckedChange={setSwitchOn} />
+                    <label
+                      htmlFor="airplane-mode"
+                      className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+                    >
+                      {t.toggle_switch}
+                    </label>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabContent>
+
+            {/* Textareas Tab */}
+            <TabContent value="textareas">
+              <h2 className="text-2xl font-bold mb-6">{t.textarea}</h2>
+              <Card>
+                <CardHeader>
+                  <CardTitle>Textarea Example</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid w-full gap-2">
+                    <Label htmlFor="message-2">{t.message}</Label>
+                    <Textarea placeholder="Type your message here." id="message-2" />
+                  </div>
+                </CardContent>
+              </Card>
+            </TabContent>
+
+            {/* Toasts Tab */}
+            <TabContent value="toasts">
+              <h2 className="text-2xl font-bold mb-6">{t.toast}</h2>
+              <Card>
+                <CardHeader>
+                  <CardTitle>Toast Example</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <Button onClick={showToast}>{t.show_toast}</Button>
+                </CardContent>
+              </Card>
+            </TabContent>
+
+            {/* Tables Tab */}
+            <TabContent value="tables">
+              <h2 className="text-2xl font-bold mb-6">{t.table}</h2>
+              <Card>
+                <CardHeader>
+                  <CardTitle>{t.table_title}</CardTitle>
+                  <CardDescription>{t.table_description}</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <Table>
+                    <TableHeader>
+                      <TableRow>
+                        <TableHead>Invoice</TableHead>
+                        <TableHead>Status</TableHead>
+                        <TableHead>Method</TableHead>
+                        <TableHead className="text-right">Amount</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      <TableRow>
+                        <TableCell>INV001</TableCell>
+                        <TableCell>Paid</TableCell>
+                        <TableCell>Credit Card</TableCell>
+                        <TableCell className="text-right">$250.00</TableCell>
+                      </TableRow>
+                      <TableRow>
+                        <TableCell>INV002</TableCell>
+                        <TableCell>Pending</TableCell>
+                        <TableCell>PayPal</TableCell>
+                        <TableCell className="text-right">$125.00</TableCell>
+                      </TableRow>
+                      <TableRow>
+                        <TableCell>INV003</TableCell>
+                        <TableCell>Unpaid</TableCell>
+                        <TableCell>Bank Transfer</TableCell>
+                        <TableCell className="text-right">$350.00</TableCell>
+                      </TableRow>
+                    </TableBody>
+                  </Table>
                 </CardContent>
               </Card>
             </TabContent>
