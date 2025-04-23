@@ -1,15 +1,21 @@
 
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion, HTMLMotionProps } from 'framer-motion';
 import { cn } from '../../../lib/utils';
 
-export interface LabelProps extends React.LabelHTMLAttributes<HTMLLabelElement> {
+export interface LabelProps extends Omit<React.LabelHTMLAttributes<HTMLLabelElement>, 'onDrag'> {
   isRequired?: boolean;
   isDisabled?: boolean;
 }
 
 const Label = React.forwardRef<HTMLLabelElement, LabelProps>(
   ({ className, isRequired, isDisabled, children, ...props }, ref) => {
+    const motionProps: HTMLMotionProps<"label"> = {
+      initial: { opacity: 0, y: -5 },
+      animate: { opacity: 1, y: 0 },
+      transition: { duration: 0.2 }
+    };
+
     return (
       <motion.label
         className={cn(
@@ -18,9 +24,7 @@ const Label = React.forwardRef<HTMLLabelElement, LabelProps>(
           className
         )}
         ref={ref}
-        initial={{ opacity: 0, y: -5 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.2 }}
+        {...motionProps}
         {...props}
       >
         {children}

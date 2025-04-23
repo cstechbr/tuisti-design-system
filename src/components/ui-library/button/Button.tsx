@@ -1,9 +1,9 @@
 
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion, HTMLMotionProps } from 'framer-motion';
 import { cn } from '../../../lib/utils';
 
-export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+export interface ButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'onDrag'> {
   variant?: 'default' | 'destructive' | 'outline' | 'secondary' | 'ghost' | 'link';
   size?: 'default' | 'sm' | 'lg' | 'icon';
   asChild?: boolean;
@@ -39,6 +39,11 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       icon: 'h-10 w-10',
     };
 
+    const motionProps: HTMLMotionProps<"button"> = {
+      whileTap: { scale: 0.98 },
+      whileHover: variant !== 'link' ? { translateY: -2 } : {}
+    };
+
     return (
       <motion.button
         className={cn(
@@ -50,8 +55,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           className
         )}
         ref={ref}
-        whileTap={{ scale: 0.98 }}
-        whileHover={variant !== 'link' ? { translateY: -2 } : {}}
+        {...motionProps}
         {...props}
       >
         {isLoading && (

@@ -1,9 +1,9 @@
 
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion, HTMLMotionProps } from 'framer-motion';
 import { cn } from '../../../lib/utils';
 
-export interface NavbarProps extends React.HTMLAttributes<HTMLElement> {
+export interface NavbarProps extends Omit<React.HTMLAttributes<HTMLElement>, 'onDrag'> {
   variant?: 'default' | 'bordered' | 'floating';
   isFixed?: boolean;
   isCentered?: boolean;
@@ -24,7 +24,7 @@ export interface NavbarMenuToggleProps extends React.ButtonHTMLAttributes<HTMLBu
   isOpen: boolean;
 }
 
-export interface NavbarMenuProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface NavbarMenuProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onDrag'> {
   isOpen: boolean;
 }
 
@@ -53,6 +53,12 @@ export const Navbar = React.forwardRef<HTMLElement, NavbarProps>(
       full: 'max-w-full',
     };
 
+    const motionProps: HTMLMotionProps<"nav"> = {
+      initial: { y: -10, opacity: 0 },
+      animate: { y: 0, opacity: 1 },
+      transition: { duration: 0.3 }
+    };
+
     return (
       <motion.nav
         ref={ref}
@@ -62,9 +68,7 @@ export const Navbar = React.forwardRef<HTMLElement, NavbarProps>(
           isFixed && 'fixed top-0 left-0 right-0',
           className
         )}
-        initial={{ y: -10, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.3 }}
+        {...motionProps}
         {...props}
       >
         <div className={cn(
@@ -191,24 +195,30 @@ export const NavbarMenuToggle = React.forwardRef<HTMLButtonElement, NavbarMenuTo
 NavbarMenuToggle.displayName = 'NavbarMenuToggle';
 
 export const NavbarMenu = React.forwardRef<HTMLDivElement, NavbarMenuProps>(
-  ({ className, isOpen, children, ...props }, ref) => (
-    <motion.div
-      ref={ref}
-      className={cn(
-        "md:hidden absolute left-0 right-0 top-[3.5rem] bg-background border-b border-border pb-4 px-4",
-        !isOpen && "hidden",
-        className
-      )}
-      initial={{ opacity: 0, height: 0 }}
-      animate={isOpen ? { opacity: 1, height: 'auto' } : { opacity: 0, height: 0 }}
-      transition={{ duration: 0.2 }}
-      {...props}
-    >
-      <div className="flex flex-col space-y-1">
-        {children}
-      </div>
-    </motion.div>
-  )
+  ({ className, isOpen, children, ...props }, ref) => {
+    const motionProps: HTMLMotionProps<"div"> = {
+      initial: { opacity: 0, height: 0 },
+      animate: isOpen ? { opacity: 1, height: 'auto' } : { opacity: 0, height: 0 },
+      transition: { duration: 0.2 }
+    };
+
+    return (
+      <motion.div
+        ref={ref}
+        className={cn(
+          "md:hidden absolute left-0 right-0 top-[3.5rem] bg-background border-b border-border pb-4 px-4",
+          !isOpen && "hidden",
+          className
+        )}
+        {...motionProps}
+        {...props}
+      >
+        <div className="flex flex-col space-y-1">
+          {children}
+        </div>
+      </motion.div>
+    );
+  }
 );
 
 NavbarMenu.displayName = 'NavbarMenu';

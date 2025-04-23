@@ -1,9 +1,9 @@
 
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion, HTMLMotionProps } from 'framer-motion';
 import { cn } from '../../../lib/utils';
 
-export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface CardProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onDrag'> {
   variant?: 'default' | 'border' | 'glass';
   hoverable?: boolean;
 }
@@ -16,6 +16,10 @@ const Card = React.forwardRef<HTMLDivElement, CardProps>(
       glass: 'tuisti-glass',
     };
 
+    const motionProps: HTMLMotionProps<"div"> = {
+      whileHover: hoverable ? { y: -4, boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.1)' } : {}
+    };
+
     return (
       <motion.div
         className={cn(
@@ -25,7 +29,7 @@ const Card = React.forwardRef<HTMLDivElement, CardProps>(
           className
         )}
         ref={ref}
-        whileHover={hoverable ? { y: -4, boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.1)' } : {}}
+        {...motionProps}
         {...props}
       />
     );

@@ -1,9 +1,9 @@
 
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion, HTMLMotionProps } from 'framer-motion';
 import { cn } from '../../../lib/utils';
 
-export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
+export interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'onDrag'> {
   leftElement?: React.ReactNode;
   rightElement?: React.ReactNode;
   error?: string;
@@ -21,6 +21,10 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
     isInvalid,
     ...props 
   }, ref) => {
+    const motionProps: HTMLMotionProps<"input"> = {
+      whileFocus: { scale: 1.01 }
+    };
+
     return (
       <div className="relative w-full">
         {leftElement && (
@@ -41,7 +45,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
             className
           )}
           ref={ref}
-          whileFocus={{ scale: 1.01 }}
+          {...motionProps}
           {...props}
         />
         {rightElement && (

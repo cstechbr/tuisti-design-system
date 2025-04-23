@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion, HTMLMotionProps } from 'framer-motion';
 import { cn } from '../../../lib/utils';
 
 export interface TabsProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -16,13 +16,13 @@ export interface TabListProps extends React.HTMLAttributes<HTMLDivElement> {
   orientation?: 'horizontal' | 'vertical';
 }
 
-export interface TabTriggerProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+export interface TabTriggerProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'onDrag'> {
   value: string;
   disabled?: boolean;
   icon?: React.ReactNode;
 }
 
-export interface TabContentProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface TabContentProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onDrag'> {
   value: string;
 }
 
@@ -146,6 +146,10 @@ export const TabTrigger = React.forwardRef<HTMLButtonElement, TabTriggerProps>(
       ),
     };
 
+    const motionProps: HTMLMotionProps<"button"> = {
+      whileTap: { scale: 0.97 }
+    };
+
     return (
       <motion.button
         ref={ref}
@@ -158,7 +162,7 @@ export const TabTrigger = React.forwardRef<HTMLButtonElement, TabTriggerProps>(
         aria-selected={isSelected}
         disabled={disabled}
         onClick={() => onValueChange(value)}
-        whileTap={{ scale: 0.97 }}
+        {...motionProps}
         {...props}
       >
         {icon && <span className="mr-2">{icon}</span>}
@@ -182,16 +186,20 @@ export const TabContent = React.forwardRef<HTMLDivElement, TabContentProps>(
 
     if (!isSelected) return null;
 
+    const motionProps: HTMLMotionProps<"div"> = {
+      initial: { opacity: 0, y: 10 },
+      animate: { opacity: 1, y: 0 },
+      exit: { opacity: 0, y: 10 },
+      transition: { duration: 0.2 }
+    };
+
     return (
       <motion.div
         ref={ref}
         className={cn("pt-4", className)}
         role="tabpanel"
         tabIndex={0}
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: 10 }}
-        transition={{ duration: 0.2 }}
+        {...motionProps}
         {...props}
       >
         {children}

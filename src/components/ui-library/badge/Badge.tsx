@@ -1,9 +1,9 @@
 
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion, HTMLMotionProps } from 'framer-motion';
 import { cn } from '../../../lib/utils';
 
-export interface BadgeProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface BadgeProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onDrag'> {
   variant?: 'default' | 'secondary' | 'outline' | 'destructive';
   size?: 'default' | 'sm' | 'lg';
   removable?: boolean;
@@ -35,6 +35,13 @@ const Badge = React.forwardRef<HTMLDivElement, BadgeProps>(
       lg: 'h-8 px-4 py-1 text-sm',
     };
 
+    const motionProps: HTMLMotionProps<"div"> = {
+      initial: { opacity: 0, scale: 0.9 },
+      animate: { opacity: 1, scale: 1 },
+      exit: { opacity: 0, scale: 0.9 },
+      transition: { duration: 0.2 }
+    };
+
     return (
       <motion.div
         className={cn(
@@ -44,10 +51,7 @@ const Badge = React.forwardRef<HTMLDivElement, BadgeProps>(
           className
         )}
         ref={ref}
-        initial={{ opacity: 0, scale: 0.9 }}
-        animate={{ opacity: 1, scale: 1 }}
-        exit={{ opacity: 0, scale: 0.9 }}
-        transition={{ duration: 0.2 }}
+        {...motionProps}
         {...props}
       >
         {leftIcon && <span className="mr-1 -ml-0.5">{leftIcon}</span>}
