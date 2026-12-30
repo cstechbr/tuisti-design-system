@@ -1,0 +1,25 @@
+/* Tuisti UI · tokens. Troque a identidade aqui. */
+:root{
+  color-scheme:light;
+  --t-tinta:#10243e; --t-petroleo:#0b5c6b; --t-sinal:#e8a317;
+  --t-bg:#f3f6f8; --t-surface:#fff; --t-surface-2:#e8eef2;
+  --t-text:var(--t-tinta); --t-muted:#526373; --t-border:#cdd8e0; --t-control:#718596;
+  --t-primary:var(--t-petroleo); --t-on-primary:#fff;
+  --t-ok:#1d7349; --t-warn:#8a5a00; --t-danger:#b3352f; --t-info:#1f5f99;
+  --t-font:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --t-mono:ui-monospace,"Cascadia Code",Consolas,monospace;
+  --t-xs:.75rem; --t-sm:.875rem; --t-md:1rem; --t-lg:1.25rem; --t-xl:1.6rem; --t-2xl:2.2rem;
+  --t-1:.25rem; --t-2:.5rem; --t-3:.75rem; --t-4:1rem; --t-5:1.5rem; --t-6:2rem; --t-7:3rem;
+  /* Canto Tuisti: três cantos discretos, um amplo. É a assinatura do sistema. */
+  --t-shape:3px 12px 3px 3px; --t-shape-sm:2px 7px 2px 2px;
+  --t-h:2.5rem; --t-shadow:0 12px 32px rgb(16 36 62/.18); --t-ease:160ms ease;
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --t-bg:#0c1826; --t-surface:#132336; --t-surface-2:#1b3048;
+  --t-text:#e6eef4; --t-muted:#9db0c0; --t-border:#2b425c; --t-control:#66819c;
+  --t-primary:#5cc3cf; --t-on-primary:#062329;
+  --t-ok:#5fce97; --t-warn:#f0bd55; --t-danger:#ff8a83; --t-info:#7cbcf2;
+  --t-shadow:0 12px 32px rgb(0 0 0/.45);
+}
+[data-density="compact"]{--t-h:2rem;--t-4:.75rem;--t-5:1rem}

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tuisti UI · demonstração</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="css/tokens.css"><link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+<div class="t-shell">
+  <aside class="t-sidebar">
+    <p class="t-brand">Tuisti UI</p>
+    <nav class="t-nav" aria-label="Seções">
+      <a href="#visao" aria-current="page">Visão geral</a><a href="#form">Formulários</a><a href="#dados">Dados</a>
+    </nav>
+  </aside>
+  <main class="t-container t-stack" style="padding-block:2rem">
+    <header class="t-row t-between" id="visao"><h1>Painel CStech</h1><button class="t-btn" data-t-theme>Alternar tema</button></header>
+    <div class="t-grid">
+      <div class="t-card t-card--accent t-stat">Chamados abertos<strong>18</strong><span class="t-badge t-badge--warn">3 urgentes</span></div>
+      <div class="t-card t-stat">Disponibilidade<strong>99,9%</strong><span class="t-badge t-badge--ok">Estável</span></div>
+      <div class="t-card t-stack">Carregando<div class="t-skeleton"></div><progress class="t-progress" value="60" max="100" aria-label="Progresso"></progress></div>
+    </div>
+    <div class="t-alert t-alert--warn">Dados fictícios, apenas para demonstração.</div>
+    <div class="t-row">
+      <button class="t-btn t-btn--primary" data-t-toast="Alterações salvas" data-t-type="ok">Salvar alterações</button>
+      <button class="t-btn" data-t-open="modal">Abrir modal</button>
+      <button class="t-btn t-btn--ghost" data-t-open="drawer">Abrir painel lateral</button>
+      <details class="t-dropdown"><summary class="t-btn">Ações</summary><div class="t-menu"><button>Duplicar</button><button>Arquivar</button></div></details>
+      <button class="t-btn t-tooltip" data-tip="Gera um arquivo CSV">Exportar</button>
+    </div>
+    <section class="t-card" id="form">
+      <div class="t-tablist" role="tablist" aria-label="Cadastro">
+        <button class="t-tab" role="tab" id="a1" aria-controls="p1" aria-selected="true">Perfil</button>
+        <button class="t-tab" role="tab" id="a2" aria-controls="p2" aria-selected="false" tabindex="-1">Avisos</button>
+      </div>
+      <div id="p1" role="tabpanel" aria-labelledby="a1" class="t-grid">
+        <label class="t-field"><span class="t-label">Nome</span><input class="t-input" autocomplete="name"></label>
+        <label class="t-field"><span class="t-label">E-mail</span><input class="t-input" type="email" value="ana@" aria-invalid="true" aria-describedby="err"><span class="t-error" id="err">Complete o e-mail, com o domínio.</span></label>
+        <label class="t-field"><span class="t-label">Equipe</span><select class="t-select"><option>Suporte</option><option>Produto</option></select></label>
+      </div>
+      <div id="p2" role="tabpanel" aria-labelledby="a2" class="t-stack" hidden>
+        <label class="t-check"><input type="checkbox" class="t-switch" role="switch" checked>Receber avisos por e-mail</label>
+        <label class="t-check"><input type="checkbox">Resumo semanal</label>
+      </div>
+    </section>
+    <section id="dados" class="t-stack">
+      <div class="t-table-wrap"><table class="t-table"><thead><tr><th>Chamado</th><th>Situação</th><th class="t-num">Horas</th></tr></thead>
+        <tbody><tr><td>Acesso à VPN</td><td><span class="t-badge t-badge--ok">Resolvido</span></td><td class="t-num">2</td></tr>
+        <tr><td>Falha no backup</td><td><span class="t-badge t-badge--danger">Atrasado</span></td><td class="t-num">9</td></tr></tbody></table></div>
+      <details class="t-accordion"><summary>Como os prazos são contados?</summary><p>Em horas úteis, a partir da abertura.</p></details>
+    </section>
+  </main>
+</div>
+<dialog class="t-modal" id="modal" aria-labelledby="mt"><h2 id="mt">Arquivar chamado?</h2><p>Você poderá restaurá-lo depois.</p><div class="t-row"><button class="t-btn t-btn--primary" data-t-close>Arquivar</button><button class="t-btn" data-t-close>Cancelar</button></div></dialog>
+<dialog class="t-drawer" id="drawer" aria-labelledby="dt"><h2 id="dt">Filtros</h2><p><label class="t-check"><input type="checkbox">Somente urgentes</label></p><button class="t-btn" data-t-close>Fechar</button></dialog>
+<script src="js/tuisti.js"></script>
+</body>
+</html>
