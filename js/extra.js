@@ -1,5 +1,6 @@
 /* Tuisti UI · comportamentos de formulários e dados */
 (function () {
+  if (typeof document === 'undefined') return; // seguro em SSR
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const norm = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 
@@ -130,5 +131,7 @@
     first ? first.focus() : window.Tuisti.toast('Formulário enviado', { type: 'ok' });
   });
 
-  $$('table[id]').forEach((t) => { if (document.querySelector(`[data-t-filter="${t.id}"]`)) filterTable(t); });
+  const refresh = () => $$('table[id]').forEach((t) => { if (document.querySelector(`[data-t-filter="${t.id}"]`)) filterTable(t); });
+  window.Tuisti.refresh = refresh;
+  refresh();
 })();

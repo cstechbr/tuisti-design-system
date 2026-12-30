@@ -1,5 +1,6 @@
 /* Tuisti UI · comportamentos. Delegação de eventos: funciona com HTML inserido depois. */
 (function () {
+  if (typeof document === 'undefined') return; // seguro em SSR
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
   function selectTab(tab) {

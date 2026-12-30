@@ -1,0 +1,22 @@
+{
+  "name": "tuisti-ui",
+  "version": "1.0.0",
+  "description": "Design system da CS Tech em CSS e JavaScript puro",
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "style": "./dist/tuisti.css",
+  "exports": {
+    ".": { "types": "./index.d.ts", "default": "./index.js" },
+    "./css": "./dist/tuisti.css",
+    "./tuisti.css": "./dist/tuisti.css",
+    "./css/*": "./css/*",
+    "./js/*": "./js/*"
+  },
+  "files": ["index.js", "index.d.ts", "css", "js", "dist"],
+  "sideEffects": ["*.css", "./index.js", "./js/*.js"],
+  "scripts": { "build": "node scripts/build.mjs", "prepack": "npm run build" },
+  "keywords": ["design-system", "ui", "css", "cstech"],
+  "homepage": "https://cstechportifolio.vercel.app/",
+  "license": "UNLICENSED"
+}
