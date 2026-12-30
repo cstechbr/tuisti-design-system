@@ -143,3 +143,39 @@ Importe os CSS uma vez, o script com `import './js/tuisti.js'` (só no navegador
 
 ## 8. Contribuindo
 Prefixo `t-`, variantes com `--`, só tokens para cor. Teste claro, escuro, teclado e tela estreita.
+
+## 9. Páginas de demonstração
+`demo.html` (visão geral), `formularios.html` e `dados.html`. Copie o HTML de qualquer componente direto delas.
+Os componentes abaixo exigem também `css/extra.css` (depois de `components.css`) e `js/extra.js` (depois de `tuisti.js`, com `defer`).
+
+## 10. Formulários avançados
+
+| Componente | Classe ou atributo |
+|---|---|
+| Prefixo e sufixo | `.t-affix` |
+| Mostrar senha e força | `data-t-reveal="id"`, `data-t-strength="id"` + `.t-strength` |
+| Número com botões | `data-t-num="1"` / `"-1"` dentro de `.t-affix` |
+| Controle segmentado, cartões de opção | `.t-segmented`, `.t-choice` |
+| Etiquetas | `data-t-chips="id"` + `.t-chips` |
+| Contador e valor do intervalo | `data-t-count="id"`, `data-t-output="id"` |
+| Arquivo (arrastar e soltar) | `.t-drop` com `input` e `output` |
+| Código, cores, avaliação | `.t-otp`, `.t-swatches`, `.t-rating` |
+| Validação | `<form data-t-validate novalidate>`; erro ligado por `aria-describedby` |
+| Etapas | `data-wizard`, `data-pane`, `data-t-wizard="1"` |
+
+A validação é só de interface: confira tudo novamente no servidor.
+
+## 11. Dados
+
+```html
+<input class="t-input" type="search" data-t-filter="lista" aria-label="Buscar">
+<table class="t-table" id="lista" data-t-page="10">
+  <thead><tr><th><button class="t-sort">Nome</button></th></tr></thead>
+  <tbody><tr><td>Ana</td></tr></tbody>
+</table>
+<span data-t-info="lista"></span>
+<button class="t-btn" data-t-step-page="1" data-t-target="lista">Próxima</button>
+```
+Use `data-value` na célula para ordenar por um valor diferente do texto (datas, moeda). Um checkbox no `thead` seleciona as linhas visíveis; `data-t-selected="lista"` mostra o total.
+
+Outros: `.t-delta`, `.t-spark`, `.t-bars` (`--v` de 0 a 100), `.t-donut` (`--v`), `.t-meter`, `.t-list`, `.t-dl`, `.t-timeline`, `.t-tree`, `.t-calendar`, `.t-kanban` (sem arrastar).

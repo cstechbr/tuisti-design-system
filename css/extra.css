@@ -1,0 +1,63 @@
+/* Tuisti UI · componentes de formulários e dados */
+.t-fieldset{border:1px solid var(--t-border);border-radius:var(--t-shape);padding:var(--t-4);margin:0;min-width:0}
+.t-fieldset legend{font-weight:700;padding:0 var(--t-2)}
+.t-affix{display:flex;align-items:stretch}
+.t-affix>span,.t-affix>button{display:flex;align-items:center;padding:0 var(--t-3);border:1px solid var(--t-control);background:var(--t-surface-2);color:var(--t-text);font:var(--t-sm) var(--t-font);white-space:nowrap}
+.t-affix>button{cursor:pointer}
+.t-affix>:first-child{border-radius:2px 0 0 2px;border-right:0}
+.t-affix>:last-child{border-radius:0 7px 2px 0;border-left:0}
+.t-affix>.t-input{flex:1;min-width:0;border-radius:0}
+.t-affix>.t-input:first-child{border-radius:2px 0 0 2px;border-right:1px solid var(--t-control)}
+.t-affix>.t-input:last-child{border-radius:0 7px 2px 0;border-left:1px solid var(--t-control)}
+.t-segmented{display:inline-flex;flex-wrap:wrap;gap:2px;padding:3px;background:var(--t-surface-2);border-radius:var(--t-shape)}
+.t-segmented label{cursor:pointer}
+.t-segmented input,.t-choice input,.t-drop input{position:absolute;opacity:0}
+.t-segmented span{display:block;padding:var(--t-1) var(--t-4);border-radius:var(--t-shape-sm);font-size:var(--t-sm);font-weight:600}
+.t-segmented input:checked+span{background:var(--t-surface);box-shadow:inset 0 -3px var(--t-sinal)}
+.t-choice{display:block;position:relative;cursor:pointer;border:1px solid var(--t-control);border-radius:var(--t-shape);padding:var(--t-4);background:var(--t-surface)}
+.t-choice:has(:checked){border-color:var(--t-primary);box-shadow:inset 4px 0 var(--t-sinal)}
+.t-segmented label{position:relative}
+.t-segmented label:has(:focus-visible),.t-choice:has(:focus-visible),.t-drop:has(:focus-visible){outline:2px solid var(--t-primary);outline-offset:2px}
+.t-drop{display:block;position:relative;text-align:center;padding:var(--t-6) var(--t-4);border:1px dashed var(--t-control);border-radius:var(--t-shape);cursor:pointer}
+.t-drop.is-over{background:var(--t-surface-2);border-color:var(--t-primary)}
+.t-chips{display:flex;flex-wrap:wrap;gap:var(--t-2);align-items:center}
+.t-chip{display:inline-flex;align-items:center;gap:var(--t-1);padding:2px var(--t-2);background:var(--t-surface-2);border-radius:var(--t-shape-sm);font-size:var(--t-sm)}
+.t-chip button{border:0;background:none;color:inherit;cursor:pointer;font-size:1rem;padding:0 4px}
+.t-otp{display:flex;gap:var(--t-2)} .t-otp .t-input{width:2.75rem;text-align:center;padding:0;font-size:var(--t-lg)}
+.t-swatches{display:flex;gap:var(--t-2)} .t-swatches input{appearance:none;width:2rem;height:2rem;margin:0;border-radius:var(--t-shape-sm);background:var(--c);cursor:pointer}
+.t-swatches input:checked{box-shadow:0 0 0 2px var(--t-surface),0 0 0 4px var(--t-text)}
+.t-rating{display:inline-flex;flex-direction:row-reverse}
+.t-rating input{position:absolute;opacity:0}
+.t-rating label{font-size:1.7rem;color:var(--t-control);cursor:pointer;padding:0 2px}
+.t-rating input:checked~label,.t-rating label:hover,.t-rating label:hover~label{color:var(--t-sinal)}
+.t-rating input:focus-visible+label{outline:2px solid var(--t-primary)}
+.t-strength{display:grid;grid-template-columns:repeat(4,1fr);gap:4px} .t-strength i{height:4px;background:var(--t-border)}
+.t-strength i.is-on{background:var(--t-primary)}
+
+/* Dados */
+.t-sort{border:0;background:none;color:inherit;font:700 var(--t-sm) var(--t-font);cursor:pointer;padding:0}
+th[aria-sort="ascending"] .t-sort::after{content:" ↑"} th[aria-sort="descending"] .t-sort::after{content:" ↓"}
+.t-table tr.is-selected{background:var(--t-surface-2);box-shadow:inset 3px 0 var(--t-sinal)}
+.t-delta{font-size:var(--t-sm);font-weight:700} .t-delta--up{color:var(--t-ok)} .t-delta--down{color:var(--t-danger)}
+.t-bars{display:flex;align-items:flex-end;gap:var(--t-3);height:12rem;margin:0;padding:0;list-style:none}
+.t-bars li{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;font-size:var(--t-xs);min-width:0}
+.t-bars li::before{content:"";height:calc(var(--v)*.8%);background:var(--t-primary);border-radius:var(--t-shape-sm);order:1}
+.t-bars b{order:0} .t-bars span{order:2}
+.t-donut{width:9rem;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--t-primary) calc(var(--v)*1%),var(--t-surface-2) 0)}
+.t-donut span{width:70%;aspect-ratio:1;border-radius:50%;background:var(--t-surface);display:grid;place-items:center;font-weight:800;font-size:var(--t-lg)}
+.t-spark{width:100%;height:3rem;fill:none;stroke:var(--t-primary);stroke-width:2}
+.t-meter{width:100%;height:1rem}
+.t-list{list-style:none;margin:0;padding:0;border:1px solid var(--t-border);border-radius:var(--t-shape);background:var(--t-surface)}
+.t-list li{display:flex;align-items:center;justify-content:space-between;gap:var(--t-3);padding:var(--t-3) var(--t-4)} .t-list li+li{border-top:1px solid var(--t-border)}
+.t-dl{display:grid;grid-template-columns:max-content 1fr;gap:var(--t-2) var(--t-5);margin:0} .t-dl dt{color:var(--t-muted)} .t-dl dd{margin:0}
+.t-timeline{list-style:none;margin:0;padding:0}
+.t-timeline li{position:relative;padding:0 0 var(--t-4) var(--t-5);border-left:2px solid var(--t-border)}
+.t-timeline li::before{content:"";position:absolute;left:-6px;top:6px;width:10px;height:10px;background:var(--t-primary);border-radius:var(--t-shape-sm)}
+.t-tree ul{list-style:none;margin:0;padding-left:var(--t-5)} .t-tree summary{cursor:pointer}
+.t-kanban{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(14rem,1fr);gap:var(--t-3);overflow-x:auto}
+.t-kanban section{background:var(--t-surface-2);border-radius:var(--t-shape);padding:var(--t-3);display:flex;flex-direction:column;gap:var(--t-2)}
+.t-kanban h3{font-size:var(--t-sm);margin:0}
+.t-calendar{width:100%;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums;font-size:var(--t-sm)}
+.t-calendar td,.t-calendar th{padding:var(--t-2) 2px}
+.t-calendar [aria-current="date"]{background:var(--t-surface-2);box-shadow:inset 0 -3px var(--t-sinal);font-weight:800}
+.t-shell>*,.t-stack>*,.t-grid>*{min-width:0}
